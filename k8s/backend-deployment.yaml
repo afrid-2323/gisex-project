@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gisex-backend
+  namespace: gisex-project
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gisex-backend
+  template:
+    metadata:
+      labels:
+        app: gisex-backend
+    spec:
+      containers:
+        - name: backend
+          image: afrid66/gisex-backend:v1
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: gisex-db-secret
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5

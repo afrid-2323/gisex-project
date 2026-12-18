@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gisex-frontend
+  namespace: gisex-project
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gisex-frontend
+  template:
+    metadata:
+      labels:
+        app: gisex-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: afrid66/gisex-frontend:v1
+          ports:
+            - containerPort: 80
